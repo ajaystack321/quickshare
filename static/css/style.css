@@ -1,0 +1,36 @@
+﻿*{margin:0;padding:0;box-sizing:border-box}
+body{background:#101827;color:#f8fafc;font-family:Arial,sans-serif;min-height:100vh}
+.header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263449}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{background:#3978f6;padding:12px 17px;border-radius:12px;font-weight:bold;font-size:22px}
+.brand h2{font-size:21px}
+.brand p,.muted{color:#9baac0;font-size:13px;margin-top:6px}
+.status{color:#4ade80;font-size:13px}
+.container{width:min(850px,92%);margin:35px auto}
+.hero{margin-bottom:28px}
+.eyebrow{color:#60a5fa;font-size:12px;letter-spacing:3px}
+.hero h1{font-size:clamp(35px,7vw,55px);margin:15px 0}
+.hero h1 span{color:#60a5fa}
+.hero>p:last-child{color:#9baac0;line-height:1.7}
+.card{background:#1b293b;border:1px solid #304158;border-radius:18px;padding:25px;margin-bottom:20px}
+.connection{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.connection h3{margin:12px 0;overflow-wrap:anywhere}
+.qr{text-align:center}
+.qr img{width:125px;height:125px;background:white;padding:5px}
+.qr small{display:block;color:#9baac0;margin-top:8px}
+.primary,.secondary,.download{display:inline-block;padding:12px 18px;border:none;border-radius:9px;cursor:pointer;text-decoration:none;font-weight:bold}
+.primary{width:100%;margin-top:16px;background:#3978f6;color:white}
+.secondary,.download{background:#304158;color:white}
+.drop-zone{margin-top:20px;min-height:160px;border:2px dashed #506784;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer}
+.drop-zone input{max-width:90%}
+.upload-icon{font-size:32px;color:#60a5fa}
+.section-heading,.file-row{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.section-heading{margin-bottom:20px}
+.file-row{border-top:1px solid #304158;padding:15px 0}
+.file-icon{background:#304158;padding:12px;border-radius:8px;font-size:11px}
+.file-info{flex:1;min-width:0}
+.file-info strong{overflow-wrap:anywhere}
+.file-info small{display:block;color:#9baac0;margin-top:6px}
+.notice{padding:15px;background:#164e36;border-radius:10px;margin-bottom:15px}
+footer{text-align:center;padding:25px;color:#718096;font-size:12px}
+@media(max-width:550px){.header{padding:15px 4%}.status{font-size:11px}.connection{align-items:flex-start}.card{padding:18px}.qr img{width:100px;height:100px}.download{padding:10px;font-size:12px}}

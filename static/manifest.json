@@ -1,0 +1,20 @@
+﻿{
+  "id": "/",
+  "name": "QuickShare - File Sharing",
+  "short_name": "QuickShare",
+  "description": "Local network file sharing app",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "/static/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

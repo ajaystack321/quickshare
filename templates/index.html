@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>QuickShare - File Transfer</title>
+<link rel="manifest" href="/static/manifest.json">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header class="header">
+<div class="brand"><div class="brand-icon">Q</div><div><h2>QuickShare</h2><p>Fast Local File Sharing</p></div></div>
+<span class="status">● Server Online</span>
+</header>
+<main class="container">
+<section class="hero">
+<p class="eyebrow">LOCAL FILE TRANSFER</p>
+<h1>Share files.<br><span>Without limits.</span></h1>
+<p>Transfer files between mobile and laptop using the same Wi-Fi or hotspot.</p>
+</section>
+<section class="connection card">
+<div><p class="muted">YOUR CONNECTION ADDRESS</p><h3 id="address">http://{{ ip }}:5000</h3><button class="secondary" id="copyBtn">Copy Address</button></div>
+<div class="qr"><img src="/qr.png" alt="Connection QR"><small>Scan with mobile</small></div>
+</section>
+<section class="card transfer">
+<h2>Send Files</h2><p class="muted">Select one or multiple files.</p>
+<form action="/upload" method="POST" enctype="multipart/form-data">
+<label class="drop-zone" for="fileInput">
+<span class="upload-icon">↑</span><strong>Select your files</strong>
+<span class="muted">Images, videos, PDFs, ZIP and more</span>
+<input type="file" id="fileInput" name="files" multiple required>
+</label>
+<p id="fileCount" class="muted">No files selected</p>
+<button class="primary" type="submit">Upload Files</button>
+</form>
+</section>
+<section class="card">
+<div class="section-heading"><h2>Received Files</h2><span>{{ files|length }} files</span></div>
+{% for file in files %}
+<div class="file-row">
+<div class="file-icon">FILE</div>
+<div class="file-info"><strong>{{ file.name }}</strong><small>{{ (file.size / 1024 / 1024)|round(2) }} MB</small></div>
+<a class="download" href="{{ url_for('download', filename=file.stored_name) }}">Download</a>
+</div>
+{% else %}
+<p class="muted">No files received yet.</p>
+{% endfor %}
+</section>
+{% with messages = get_flashed_messages() %}
+{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}
+{% endwith %}
+</main>
+<footer>QuickShare · Local Network File Sharing</footer>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
